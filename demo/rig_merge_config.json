@@ -1,0 +1,13 @@
+{
+  "output_dir": "res://demo/merged",
+  "merged_node_name": "MergedBody",
+  "optimize_skeleton_callback": true,
+  "rigs": [
+    {
+      "name": "rigged_dummy",
+      "scene": "res://demo/rigged_dummy.tscn",
+      "output_scene": "res://demo/rigged_dummy_merged.tscn",
+      "exclude": []
+    }
+  ]
+}

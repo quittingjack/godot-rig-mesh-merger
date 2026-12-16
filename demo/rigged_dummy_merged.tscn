@@ -1,0 +1,220 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://demo/assets/torso.res" id="1_2stt1"]
+[ext_resource type="Skin" path="res://demo/assets/rigged_dummy_skin.res" id="2_v1kv4"]
+[ext_resource type="ArrayMesh" path="res://demo/assets/helmet.res" id="3_rmwgc"]
+[ext_resource type="ArrayMesh" path="res://demo/assets/left_shoulder.res" id="4_tqoae"]
+[ext_resource type="ArrayMesh" path="res://demo/assets/right_shoulder.res" id="5_plse2"]
+[ext_resource type="ArrayMesh" path="res://demo/assets/left_boot.res" id="6_mwk17"]
+[ext_resource type="ArrayMesh" path="res://demo/assets/right_boot.res" id="7_vd7ii"]
+[ext_resource type="ArrayMesh" path="res://demo/assets/visor_crest.res" id="8_6d0lw"]
+[ext_resource type="ArrayMesh" path="res://demo/assets/chest_emblem.res" id="9_6pvox"]
+[ext_resource type="ArrayMesh" path="res://demo/assets/left_forearm.res" id="10_swuwg"]
+[ext_resource type="ArrayMesh" path="res://demo/assets/right_forearm.res" id="11_kryn2"]
+[ext_resource type="ArrayMesh" path="res://demo/assets/cape.res" id="12_f3bin"]
+[ext_resource type="ArrayMesh" path="res://demo/merged/rigged_dummy_mesh.res" id="13_5vdsw"]
+[ext_resource type="Skin" path="res://demo/merged/rigged_dummy_skin.res" id="14_326f1"]
+
+[sub_resource type="Animation" id="Animation_nuk1v"]
+length = 2.4
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSkeleton:Hips")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0.88, 0, 0.6, 1, 0, 0.93, 0, 1.2, 1, 0, 0.88, 0, 1.8, 1, 0, 0.93, 0, 2.4, 1, 0, 0.88, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CharacterSkeleton:Spine")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.0014991501, 0.04995668, -0.029958013, 0.99830085, 1.2, 1, 0.02345624, -0.05068994, 0.031197438, 0.99795145, 2.4, 1, -0.0014991501, 0.04995668, -0.029958013, 0.99830085)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CharacterSkeleton:Head")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.02273014, 0.069075145, -0.03848578, 0.9966097, 1.2, 1, 0.027102396, -0.071052015, 0.041969743, 0.99622065, 2.4, 1, -0.02273014, 0.069075145, -0.03848578, 0.9966097)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CharacterSkeleton:RightUpperArm")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.0505377, -0.08609676, 0.8580958, 0.5036913, 0.6, 1, 0.052156504, -0.10775301, 0.8936275, 0.4325493, 1.2, 1, 0.053940225, -0.08400693, 0.8372671, 0.537603, 1.8, 1, 0.052156504, -0.10775301, 0.8936275, 0.4325493, 2.4, 1, 0.0505377, -0.08609676, 0.8580958, 0.5036913)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CharacterSkeleton:RightForearm")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.07304104, 0.016717294, -0.22247916, 0.97205377, 0.4, 1, 0.07304104, -0.016717294, 0.22247916, 0.97205377, 0.8, 1, 0.07304104, 0.016717294, -0.22247916, 0.97205377, 1.2, 1, 0.07304104, -0.016717294, 0.22247916, 0.97205377, 1.6, 1, 0.07304104, 0.016717294, -0.22247916, 0.97205377, 2, 1, 0.07304104, -0.016717294, 0.22247916, 0.97205377, 2.4, 1, 0.07304104, 0.016717294, -0.22247916, 0.97205377)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CharacterSkeleton:LeftUpperArm")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0.22220339, 0.020052476, -0.08761308, 0.97084886, 1.2, 1, -0.22220339, -0.020052476, -0.08761308, 0.97084886, 2.4, 1, 0.22220339, 0.020052476, -0.08761308, 0.97084886)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CharacterSkeleton:LeftForearm")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, -0.17410813, 0, 0, 0.98472655, 1.2, 1, -0.3193088, 0, 0, 0.94765073, 2.4, 1, -0.17410813, 0, 0, 0.98472655)
+tracks/7/type = "rotation_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CharacterSkeleton:LeftLeg")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, -0.2084599, 0, 0, 0.9780309, 1.2, 1, 0.2084599, 0, 0, 0.9780309, 2.4, 1, -0.2084599, 0, 0, 0.9780309)
+tracks/8/type = "rotation_3d"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CharacterSkeleton:RightLeg")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0.2084599, 0, 0, 0.9780309, 1.2, 1, -0.2084599, 0, 0, 0.9780309, 2.4, 1, 0.2084599, 0, 0, 0.9780309)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vnhct"]
+_data = {
+&"wave_and_march": SubResource("Animation_nuk1v")
+}
+
+[node name="RiggedDummy" type="Node3D" unique_id=1085619862]
+
+[node name="CharacterSkeleton" type="Skeleton3D" parent="." unique_id=491208380]
+modifier_callback_mode_process = 2
+bones/0/name = "Hips"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0.88, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/1/name = "Spine"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+bones/1/enabled = true
+bones/1/position = Vector3(0, 0.24, 0)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/1/scale = Vector3(1, 1, 1)
+bones/2/name = "Head"
+bones/2/parent = 1
+bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+bones/2/enabled = true
+bones/2/position = Vector3(0, 0.44, 0)
+bones/2/rotation = Quaternion(0, 0, 0, 1)
+bones/2/scale = Vector3(1, 1, 1)
+bones/3/name = "LeftUpperArm"
+bones/3/parent = 1
+bones/3/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.28, 0)
+bones/3/enabled = true
+bones/3/position = Vector3(-0.33, 0.28, 0)
+bones/3/rotation = Quaternion(0, 0, 0, 1)
+bones/3/scale = Vector3(1, 1, 1)
+bones/4/name = "LeftForearm"
+bones/4/parent = 3
+bones/4/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+bones/4/enabled = true
+bones/4/position = Vector3(0, -0.32, 0)
+bones/4/rotation = Quaternion(0, 0, 0, 1)
+bones/4/scale = Vector3(1, 1, 1)
+bones/5/name = "RightUpperArm"
+bones/5/parent = 1
+bones/5/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.28, 0)
+bones/5/enabled = true
+bones/5/position = Vector3(0.33, 0.28, 0)
+bones/5/rotation = Quaternion(0, 0, 0, 1)
+bones/5/scale = Vector3(1, 1, 1)
+bones/6/name = "RightForearm"
+bones/6/parent = 5
+bones/6/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+bones/6/enabled = true
+bones/6/position = Vector3(0, -0.32, 0)
+bones/6/rotation = Quaternion(0, 0, 0, 1)
+bones/6/scale = Vector3(1, 1, 1)
+bones/7/name = "LeftLeg"
+bones/7/parent = 0
+bones/7/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.06, 0)
+bones/7/enabled = true
+bones/7/position = Vector3(-0.15, -0.06, 0)
+bones/7/rotation = Quaternion(0, 0, 0, 1)
+bones/7/scale = Vector3(1, 1, 1)
+bones/8/name = "RightLeg"
+bones/8/parent = 0
+bones/8/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.06, 0)
+bones/8/enabled = true
+bones/8/position = Vector3(0.15, -0.06, 0)
+bones/8/rotation = Quaternion(0, 0, 0, 1)
+bones/8/scale = Vector3(1, 1, 1)
+
+[node name="Torso" type="MeshInstance3D" parent="CharacterSkeleton" unique_id=2021889418]
+visible = false
+mesh = ExtResource("1_2stt1")
+skin = ExtResource("2_v1kv4")
+
+[node name="Helmet" type="MeshInstance3D" parent="CharacterSkeleton" unique_id=664006230]
+visible = false
+mesh = ExtResource("3_rmwgc")
+skin = ExtResource("2_v1kv4")
+
+[node name="LeftShoulder" type="MeshInstance3D" parent="CharacterSkeleton" unique_id=930709736]
+visible = false
+mesh = ExtResource("4_tqoae")
+skin = ExtResource("2_v1kv4")
+
+[node name="RightShoulder" type="MeshInstance3D" parent="CharacterSkeleton" unique_id=389669805]
+visible = false
+mesh = ExtResource("5_plse2")
+skin = ExtResource("2_v1kv4")
+
+[node name="LeftBoot" type="MeshInstance3D" parent="CharacterSkeleton" unique_id=1927447653]
+visible = false
+mesh = ExtResource("6_mwk17")
+skin = ExtResource("2_v1kv4")
+
+[node name="RightBoot" type="MeshInstance3D" parent="CharacterSkeleton" unique_id=252134929]
+visible = false
+mesh = ExtResource("7_vd7ii")
+skin = ExtResource("2_v1kv4")
+
+[node name="VisorCrest" type="MeshInstance3D" parent="CharacterSkeleton" unique_id=619952123]
+visible = false
+mesh = ExtResource("8_6d0lw")
+skin = ExtResource("2_v1kv4")
+
+[node name="ChestEmblem" type="MeshInstance3D" parent="CharacterSkeleton" unique_id=252891231]
+visible = false
+mesh = ExtResource("9_6pvox")
+skin = ExtResource("2_v1kv4")
+
+[node name="LeftForearm" type="MeshInstance3D" parent="CharacterSkeleton" unique_id=31780844]
+visible = false
+mesh = ExtResource("10_swuwg")
+skin = ExtResource("2_v1kv4")
+
+[node name="RightForearm" type="MeshInstance3D" parent="CharacterSkeleton" unique_id=1017616176]
+visible = false
+mesh = ExtResource("11_kryn2")
+skin = ExtResource("2_v1kv4")
+
+[node name="Cape" type="MeshInstance3D" parent="CharacterSkeleton" unique_id=1147919680]
+visible = false
+mesh = ExtResource("12_f3bin")
+skin = ExtResource("2_v1kv4")
+
+[node name="MergedBody" type="MeshInstance3D" parent="CharacterSkeleton" unique_id=1152802378]
+mesh = ExtResource("13_5vdsw")
+skin = ExtResource("14_326f1")
+skeleton = NodePath("..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=767890396]
+libraries/ = SubResource("AnimationLibrary_vnhct")
+autoplay = &"wave_and_march"

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://demo/generate_demo_rig.gd" id="1"]
+
+[node name="GenerateDemoRig" type="Node"]
+script = ExtResource("1")

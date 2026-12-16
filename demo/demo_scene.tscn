@@ -1,0 +1,138 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://demo/demo_scene.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://demo/rigged_dummy.tscn" id="2_orig_rig"]
+[ext_resource type="PackedScene" path="res://demo/rigged_dummy_merged.tscn" id="3_merged_rig"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.08, 0.12, 0.19, 1)
+sky_horizon_color = Color(0.16, 0.22, 0.31, 1)
+ground_bottom_color = Color(0.06, 0.08, 0.12, 1)
+ground_horizon_color = Color(0.12, 0.16, 0.23, 1)
+
+[sub_resource type="Sky" id="SkyRes"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="EnvRes"]
+background_mode = 2
+sky = SubResource("SkyRes")
+ambient_light_source = 3
+ambient_light_energy = 0.55
+tonemap_mode = 2
+tonemap_exposure = 1.05
+
+[sub_resource type="PlaneMesh" id="FloorMesh"]
+size = Vector2(24, 24)
+
+[sub_resource type="StandardMaterial3D" id="FloorMat"]
+albedo_color = Color(0.11, 0.14, 0.19, 1)
+roughness = 0.92
+
+[sub_resource type="CylinderMesh" id="PedestalMesh"]
+top_radius = 0.78
+bottom_radius = 0.86
+height = 0.12
+radial_segments = 32
+
+[sub_resource type="StandardMaterial3D" id="PedestalMat"]
+albedo_color = Color(0.22, 0.26, 0.33, 1)
+metallic = 0.2
+roughness = 0.55
+
+[sub_resource type="TorusMesh" id="RingMesh"]
+inner_radius = 0.76
+outer_radius = 0.84
+rings = 32
+ring_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="OrigRingMat"]
+albedo_color = Color(0.96, 0.65, 0.24, 1)
+emission_enabled = true
+emission = Color(0.96, 0.65, 0.24, 1)
+emission_energy_multiplier = 0.65
+
+[sub_resource type="StandardMaterial3D" id="MergedRingMat"]
+albedo_color = Color(0.25, 0.88, 0.60, 1)
+emission_enabled = true
+emission = Color(0.25, 0.88, 0.60, 1)
+emission_energy_multiplier = 0.65
+
+[node name="DemoScene" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("EnvRes")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.920505, -0.250865, 0.299596, 0, 0.766044, 0.642788, -0.390731, 0.591689, -0.705147, 0, 4.5, -3.0)
+light_color = Color(1, 0.98, 0.94, 1)
+light_energy = 1.55
+shadow_enabled = true
+shadow_bias = 0.03
+
+[node name="RimLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.906308, 0.183013, -0.380602, 0, 0.901077, 0.433659, 0.422618, -0.393028, 0.816653, 0, 3.0, 3.5)
+light_color = Color(0.65, 0.82, 1, 1)
+light_energy = 0.65
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, -1.04579e-08, 0.99282, 0.119616, 8.67951e-08, 0.119616, -0.99282, 0, 1.76, -5.65)
+fov = 38.0
+
+[node name="Stage" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Stage"]
+mesh = SubResource("FloorMesh")
+surface_material_override/0 = SubResource("FloorMat")
+
+[node name="OriginalPedestal" type="Node3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38, 0, 0)
+
+[node name="Base" type="MeshInstance3D" parent="Stage/OriginalPedestal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("PedestalMesh")
+surface_material_override/0 = SubResource("PedestalMat")
+
+[node name="AccentRing" type="MeshInstance3D" parent="Stage/OriginalPedestal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("RingMesh")
+surface_material_override/0 = SubResource("OrigRingMat")
+
+[node name="OriginalRig" parent="Stage/OriginalPedestal" instance=ExtResource("2_orig_rig")]
+transform = Transform3D(0.978148, 0, -0.207912, 0, 1, 0, 0.207912, 0, 0.978148, 0, 0.12, 0)
+
+[node name="OriginalLabel3D" type="Label3D" parent="Stage/OriginalPedestal"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2.34, 0)
+pixel_size = 0.0024
+modulate = Color(0.98, 0.78, 0.42, 1)
+outline_modulate = Color(0.05, 0.07, 0.10, 1)
+text = "ORIGINAL MULTI-MESH RIG
+11 MeshInstance3D  |  11 Surfaces"
+font_size = 38
+outline_size = 10
+
+[node name="MergedPedestal" type="Node3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.38, 0, 0)
+
+[node name="Base" type="MeshInstance3D" parent="Stage/MergedPedestal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("PedestalMesh")
+surface_material_override/0 = SubResource("PedestalMat")
+
+[node name="AccentRing" type="MeshInstance3D" parent="Stage/MergedPedestal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("RingMesh")
+surface_material_override/0 = SubResource("MergedRingMat")
+
+[node name="MergedRig" parent="Stage/MergedPedestal" instance=ExtResource("3_merged_rig")]
+transform = Transform3D(0.978148, 0, -0.207912, 0, 1, 0, 0.207912, 0, 0.978148, 0, 0.12, 0)
+
+[node name="MergedLabel3D" type="Label3D" parent="Stage/MergedPedestal"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2.34, 0)
+pixel_size = 0.0024
+modulate = Color(0.42, 0.95, 0.68, 1)
+outline_modulate = Color(0.05, 0.07, 0.10, 1)
+text = "MERGED SINGLE-MESH RIG
+1 MeshInstance3D  |  3 Surfaces (-73%)"
+font_size = 38
+outline_size = 10
